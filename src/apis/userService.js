@@ -2,10 +2,14 @@
 import { API_BASE_URL, getAuthHeaders } from './constants.js';
 
 export const fetchMe = async () => {
+  const headers = getAuthHeaders();
+  console.log('[fetchMe] headers =', headers);
+
   return fetch(`${API_BASE_URL}/users/me`, {
-    headers: getAuthHeaders()
+    headers
   });
 };
+
 
 export const updateMe = async ({ nickname, profile_image }) => {
   console.log('[userService] updateMe called with:', { nickname, profile_image });
